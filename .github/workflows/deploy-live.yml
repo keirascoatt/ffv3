@@ -1,0 +1,32 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g pnpm@11.3.0
+      - run: pnpm install --frozen-lockfile
+      - name: Build
+        run: CF_PAGES=1 pnpm exec next-on-pages
+        working-directory: apps/web
+        env:
+          NEXT_PUBLIC_API_URL: https://portal-api.on-forge.com/api/v1
+          NEXT_PUBLIC_APP_URL: https://ffv3.finsaint.dev
+      - name: Deploy
+        run: pnpm exec wrangler pages deploy .vercel/output/static --project-name finsaint --branch main --commit-dirty=true
+        working-directory: apps/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_PAGES_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}

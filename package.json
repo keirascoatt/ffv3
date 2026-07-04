@@ -1,0 +1,32 @@
+{
+  "name": "finsaint-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "dev:web": "turbo dev --filter=@finsaint/web",
+    "dev:mobile": "turbo dev --filter=@finsaint/mobile",
+    "dev:portal": "turbo dev --filter=@finsaint/api-portal",
+    "dev:mcp": "turbo dev --filter=@finsaint/mcp",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "clean": "turbo clean && find . -name 'node_modules' -type d -prune -exec rm -rf '{}' +"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3",
+    "prettier": "^3.4.2",
+    "@types/node": "^22.10.7"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@11.3.0",
+  "pnpm": {
+    "overrides": {
+      "zod": "3.24.4"
+    }
+  }
+}

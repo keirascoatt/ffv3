@@ -1,0 +1,12 @@
+{
+  "name": "@finsaint/tailwind-config",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "files": ["index.ts"],
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
